@@ -1,0 +1,30 @@
+body { background: radial-gradient(circle at 50% 60%, #3a1c2e, #0b0a18 70%); min-height: 100vh; margin: 0; color: white; text-align: center; font-family: Georgia, serif; }
+h1 { color: #ffd98a; text-shadow: 0 0 20px orange; }
+canvas { display: block; margin: auto; width: min(100%, 55vh); }
+button { background: #b3202e; color: white; border: 2px solid gold; border-radius: 30px; padding: 12px 24px; font-size: 18px; }
+#deseos { background: #f3ddb0; color: #4a2512; max-width: 400px; margin: 20px auto; padding: 24px; border-radius: 10px; }
+.estrella {
+  display: inline-block; width: 22px; height: 22px; vertical-align: middle;
+  background: radial-gradient(circle, #fff 10%, #ffe27a 40%, #d99a00);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: titilar 1s infinite alternate;
+}
+@keyframes titilar { to { transform: scale(0.7) rotate(25deg); opacity: 0.6; } }
+
+#carta { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; place-items: center; padding: 20px; overflow: auto; }
+#carta.abierta { display: grid; }
+.papel {
+  position: relative; max-width: 380px; padding: 40px 28px 28px; border-radius: 6px;
+  color: #4a2512; font-size: 20px; line-height: 1.6;
+  background: radial-gradient(circle, #fbeac0 50%, #d9b877);
+  box-shadow: 0 0 40px rgba(255,180,70,0.6);
+  animation: aparecer 0.8s ease;
+}
+.papel::before {
+  content: "2027"; position: absolute; top: -28px; left: calc(50% - 30px);
+  width: 60px; height: 60px; border-radius: 50%; line-height: 60px; font-size: 16px; color: #ffd98a;
+  background: radial-gradient(circle at 35% 35%, #e0404f, #7a0f1c);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+.papel h2 { font-family: cursive; color: #8d1621; }
+@keyframes aparecer { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } }
